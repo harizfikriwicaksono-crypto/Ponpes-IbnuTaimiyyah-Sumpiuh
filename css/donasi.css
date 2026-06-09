@@ -1,0 +1,123 @@
+.main-content { padding: 80px 15px 60px; }
+
+/* Header */
+.section-header { background: var(--navy); padding: 40px; border-radius: 20px;
+    text-align: center; margin: 0 auto 50px; max-width: 800px;
+    border-bottom: 5px solid var(--gold); box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    transition: color 0.3s ease;
+}
+.section-header h1 { font-size: 2.8rem; margin-bottom: 10px; color: white }
+.section-header h1 span { color: var(--gold); }
+.section-header p { color: white; font-size: 1.1rem; }
+
+/* Container */
+.container { 
+    max-width: 1000px; /* Dibuat ramping agar tidak terlalu lebar di desktop */
+    margin: 0 auto; 
+}
+
+/* Grid System */
+.donation-grid {
+    display: grid;
+    /* Desktop: 2 Kolom, HP: 1 Kolom */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    justify-content: center;
+}
+
+/* Card Style */
+.donation-card {
+    background: white;
+    border-radius: 24px; /* Border radius besar sesuai permintaan */
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+[data-theme="dark"] .donation-card {
+    background: var(--navy);
+    color: white;
+}
+.donation-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.card-image-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Badge/Tag */
+.badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--gold);
+    color: var(--navy-dark);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.card-content {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-content h3 {
+    margin: 0 0 12px 0;
+    color: var(--gold);
+    font-size: 1.4rem;
+}
+
+.card-content p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+/* Button */
+.btn-donate {
+    background: var(--gold);
+    color: var(--navy-dark);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-donate:hover {
+    background: #e6bc6a;
+    letter-spacing: 1px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .section-header h1 { font-size: 2rem; }
+    .donation-grid {
+        grid-template-columns: 1fr; /* Paksa 1 kolom di HP */
+        max-width: 450px; /* Agar card tidak melebar kebangetan di HP layar lebar */
+        margin: 0 auto;
+    }
+}

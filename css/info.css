@@ -1,0 +1,85 @@
+.main-content { padding: 120px 0 60px; }
+
+/* Header */
+.section-header { background: var(--navy); padding: 40px; border-radius: 20px;
+    text-align: center; margin: 0 auto 50px; max-width: 800px;
+    border-bottom: 5px solid var(--gold); box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    transition: color 0.3s ease;
+}
+.section-header h1 { font-size: 2.8rem; margin: 0; color: white; }
+.section-header h1 span { color: var(--gold); }
+.section-header p { color: white; font-weight: 600; margin-top: 5px; }
+
+.countdown-timer { 
+    display: inline-block; background: var(--gold); color: var(--navy); 
+    padding: 10px 25px; border-radius: 50px; font-weight: 800; margin-top: 20px;
+}
+
+/* Card Style */
+.info-card { 
+    background: var(--card-bg); border-radius: 20px; padding: 30px; 
+    box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 30px;
+}
+.card-title { color: var(--gold); font-size: 1.4rem; margin-top: 0; margin-bottom: 25px; border-bottom: 2px solid var(--border); padding-bottom: 10px; }
+
+/* Timeline Style */
+.timeline { position: relative; padding-left: 30px; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 0; width: 2px; height: 100%; background: var(--border); }
+.timeline-item { position: relative; margin-bottom: 30px; }
+.timeline-dot { position: absolute; left: -28px; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--border); border: 3px solid var(--card-bg); z-index: 2; }
+.timeline-item.active .timeline-dot { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.timeline-content h4 { margin: 0; font-size: 1.1rem; color: var(--text-main); }
+.timeline-content p { margin: 5px 0 0; color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+
+/* Grid & Lists */
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.step-list, .check-list { list-style: none; padding: 0; }
+.step-list li, .check-list li { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 18px; line-height: 1.5; }
+.step-list span { background: var(--accent); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: bold; flex-shrink: 0; }
+.check-list i { color: #10b981; font-size: 1.2rem; }
+
+/* Button */
+.action-area { 
+    text-align: center; 
+    margin: 40px 0 20px; 
+}
+.btn-cta {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy) !important; /* Memastikan teks tetap gelap di mode apapun */
+    padding: 16px 45px;
+    border-radius: 15px; /* Mengikuti style info-card agar lebih kohesif */
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 20px rgba(197, 160, 89, 0.2);
+    transition: all 0.3s ease;
+}
+/* Efek Hover (Saat disentuh kursor) */
+.btn-cta:hover {
+    transform: translateY(-5px); /* Tombol sedikit naik */
+    box-shadow: 0 15px 30px rgba(197, 160, 89, 0.4);
+    filter: brightness(1.1); /* Sedikit lebih terang */
+}
+
+/* Penyesuaian khusus Dark Mode */
+[data-theme="dark"] .btn-cta {
+    background: var(--gold);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .btn-cta:hover {
+    box-shadow: 0 15px 35px rgba(197, 160, 89, 0.2);
+}
+
+@media (max-width: 850px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .section-header h1 { font-size: 2rem; }
+    .btn-cta {
+        width: 50%; /* Tombol melebar penuh di HP agar mudah diklik */
+        padding: 15px 20px;
+        box-sizing: border-box;
+    }
+}

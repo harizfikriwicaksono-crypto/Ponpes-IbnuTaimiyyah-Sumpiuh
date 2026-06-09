@@ -1,0 +1,985 @@
+/* ================================================================
+   style.css — Page-Specific Styles (index.php)
+   
+   CATATAN PENTING:
+   File ini hanya memuat style yang TIDAK ada di set.css.
+   set.css sudah menangani: :root variables, reset, body, navbar,
+   logo, nav-links, buttons global, theme toggle, dropdown menu,
+   footer, dan responsive dasar.
+   
+   File ini menangani: hero, about, program, fasilitas, pengajar,
+   modal, alumni/testimoni, dan semua responsive section-nya.
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   1. SECTION BASE
+   ---------------------------------------------------------------- */
+section { position: relative; }
+
+/* ----------------------------------------------------------------
+   2. HERO SECTION
+   ---------------------------------------------------------------- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 0 20px;
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(10, 25, 47, 1)   0%,
+            rgba(10, 25, 47, 0.9) 30%,
+            rgba(10, 25, 47, 0.6) 60%,
+            rgba(10, 25, 47, 0.2) 100%
+        );
+    background-attachment: fixed;
+    color: var(--white);
+    overflow: hidden;
+    /* Pastikan hero di atas section berikutnya agar tombol tidak terblokir */
+    z-index: 1;
+}
+
+/* Pola islami tipis di latar */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/islamic-art.png');
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hero-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content {
+    text-align: left;
+    max-width: 800px;
+    position: relative;
+    background: rgba(123, 138, 162, 0.7);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    animation: fadeInUp 1s ease-out;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.hero h2 span {
+    font-size: 4rem;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    line-height: 1.1;
+    display: block;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 4px 15px rgba(0,0,0,0.5);
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+    line-height: 1.8;
+    border-left: 4px solid var(--gold);
+    padding-left: 20px;
+}
+
+.badge {
+    display: inline-block;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.hero-btns {
+    display: flex;
+    justify-content: flex-start;
+    gap: 15px;
+}
+
+[data-theme="dark"] .hero h1,
+[data-theme="dark"] .hero h2 span,
+[data-theme="dark"] .hero p,
+[data-theme="dark"] .hero .badge {
+    color: #ffffff !important;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+[data-theme="dark"] .hero .badge {
+    background: rgba(255,255,255,0.1);
+    padding: 5px 15px;
+    border-radius: 50px;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ----------------------------------------------------------------
+   3. ABOUT / TENTANG
+   ---------------------------------------------------------------- */
+#tentang {
+    position: relative;
+    padding: 120px 0;
+    background:
+        linear-gradient(
+            to right,
+            rgba(10, 25, 47, 0.95) 20%,
+            rgba(10, 25, 47, 0.7)  100%
+        );
+    background-attachment: fixed;
+    color: var(--white);
+    overflow: hidden;
+}
+
+.about-img {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.about-img img {
+    margin-top: 100px;
+    width: 100%;
+    max-width: 200px;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+}
+
+.about-text .section-title { color: var(--white); font-size: 2.8rem; }
+.about-text .section-title span { color: var(--gold); }
+.about-text p { color: rgba(255,255,255,0.9); font-size: 1.1rem; line-height: 1.8; }
+
+.vismis-item {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 15px;
+    border-left: 3px solid var(--gold);
+    margin-top: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.vismis-item h4  { color: var(--gold); margin-bottom: 10px; }
+.vismis-item p   { font-size: 0.95rem; color: rgba(255,255,255,0.8); }
+
+[data-theme="dark"] .about-text .section-title { color: #ffffff !important; }
+[data-theme="dark"] .about-text p,
+[data-theme="dark"] .vismis-item p              { color: rgba(255,255,255,0.8) !important; }
+
+/* ----------------------------------------------------------------
+   4. GRID SYSTEM
+   ---------------------------------------------------------------- */
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; justify-content: center; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+/* ----------------------------------------------------------------
+   5. SECTION HEADER (shared — program, fasilitas, pengajar, dll)
+   ---------------------------------------------------------------- */
+.section-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin: 0 auto 50px auto !important;
+    width: 100% !important;
+    max-width: 1000px !important;
+    padding: 50px 30px !important;
+    background: var(--navy);
+    border-radius: 25px !important;
+    border-bottom: 6px solid var(--gold) !important;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2) !important;
+}
+
+[data-theme="dark"] .section-header {
+    background: #112240 !important;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4) !important;
+}
+
+.section-header .section-title {
+    color: #ffffff !important;
+    font-size: 2.5rem !important;
+    margin-bottom: 10px !important;
+    width: 100% !important;
+}
+
+.section-header .section-title span { color: var(--gold) !important; }
+
+.section-header p {
+    color: rgba(255,255,255,0.8) !important;
+    max-width: 700px !important;
+    margin: 0 auto !important;
+    line-height: 1.6 !important;
+}
+
+/* ----------------------------------------------------------------
+   6. PROGRAM CARDS
+   ---------------------------------------------------------------- */
+#program .grid-4 {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.program-card {
+    background: var(--white);
+    padding: 3rem 2rem;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    transition: var(--transition);
+    border: 1px solid rgba(0,0,0,0.02);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.program-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--navy);
+    z-index: -1;
+    transition: var(--transition);
+    transform: translateY(100%);
+}
+
+[data-theme="dark"] .program-card {
+    background: var(--card-bg);
+    border-color: rgba(255,255,255,0.05);
+}
+
+.program-card:hover::after   { transform: translateY(0); }
+.program-card:hover          { transform: translateY(-12px); color: white; }
+
+.program-card i {
+    font-size: 50px;
+    color: var(--gold);
+    margin: 0 auto 25px;
+    display: inline-block;
+    transition: var(--transition);
+}
+
+.program-card:hover i { color: var(--gold-light); transform: scale(1.1); }
+
+.program-card h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    width: 100%;
+}
+
+[data-theme="dark"] .program-card h3 { color: var(--text-dark); }
+
+.program-card p {
+    margin: 0 auto;
+    max-width: 90%;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    transition: var(--transition);
+}
+
+[data-theme="dark"] .program-card p  { color: var(--text-light); }
+.program-card:hover p                 { color: rgba(255,255,255,0.8); }
+
+/* ----------------------------------------------------------------
+   7. FILTER BUTTONS
+   ---------------------------------------------------------------- */
+.filter-btns {
+    margin: 30px 0 40px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 10px;
+}
+
+.filter-btn {
+    border: 2px solid var(--gold);
+    background: transparent;
+    padding: 10px 22px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--navy);
+    border-radius: 10px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.filter-btn:hover {
+    background: rgba(197,160,89,0.1);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(197,160,89,0.2);
+}
+
+.filter-btn.active {
+    background: var(--gold) !important;
+    color: white !important;
+    box-shadow: 0 8px 20px rgba(197,160,89,0.4);
+    border-color: var(--gold);
+}
+
+[data-theme="dark"] .filter-btn {
+    color: var(--white);
+    border-color: var(--gold);
+}
+
+[data-theme="dark"] .filter-btn:not(.active) {
+    border-color: rgba(197,160,89,0.3);
+}
+
+[data-theme="dark"] .filter-btn.active {
+    background-color: var(--gold) !important;
+    color: var(--navy) !important;
+}
+
+/* ----------------------------------------------------------------
+   8. FASILITAS GALLERY + SLIDER
+   ---------------------------------------------------------------- */
+#fasilitas .filter-btns {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 15px !important;
+    max-width: 1000px;
+    margin: 40px auto !important;
+    padding: 0 20px;
+}
+
+#fasilitas .filter-btn {
+    width: 100% !important;
+    min-width: 0;
+    padding: 12px 5px !important;
+    font-size: 14px;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 250px;
+}
+
+.gallery-item img    { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+.gallery-item:hover img { transform: scale(1.1); }
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10,25,47,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+}
+.gallery-item:hover .overlay { opacity: 1; }
+.overlay span { color: white; font-weight: 600; border: 1px solid white; padding: 5px 15px; }
+
+.fasilitas-slider {
+    width: 100%;
+    padding: 20px 0 50px;
+}
+
+.fasilitas-slider .swiper-slide {
+    height: 350px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.swiper-pagination-bullet-active { background: var(--gold) !important; }
+
+/* ----------------------------------------------------------------
+   9. TEACHER CARDS
+   ---------------------------------------------------------------- */
+.teacher-card {
+    background: var(--white);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 30px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+    border-bottom: 4px solid transparent;
+    transition: var(--transition);
+}
+
+[data-theme="dark"] .teacher-card { background: var(--card-bg); }
+
+.teacher-card:hover {
+    border-bottom-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+}
+
+.teacher-img-wrapper {
+    position: relative;
+    width: 140px; height: 140px;
+    margin: 0 auto 25px;
+}
+
+.teacher-card img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--white);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.teacher-img-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -5px; left: -5px; right: -5px; bottom: -5px;
+    border: 2px dashed var(--gold);
+    border-radius: 50%;
+    animation: rotate 10s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+.teacher-card h3   { font-size: 1.3rem; margin-bottom: 8px; color: var(--navy); }
+.teacher-card .specialist {
+    color: var(--gold); font-weight: 700; font-size: 0.85rem;
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 15px; display: block;
+}
+.teacher-card .desc { font-size: 0.9rem; color: var(--text-light); line-height: 1.5; }
+
+/* Slide non-aktif: redup dan sedikit mengecil */
+.teacher-slider .swiper-slide {
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    transform: scale(0.88);
+    opacity: 0.45;
+}
+
+/* Slide aktif (tengah): tampil penuh, sedikit membesar */
+.teacher-slider .swiper-slide-active {
+    transform: scale(1.04);
+    opacity: 1;
+}
+
+.teacher-slider .swiper-slide-active .teacher-card {
+    border-bottom-color: var(--gold);
+    box-shadow: 0 25px 60px rgba(197, 160, 89, 0.25);
+}
+
+[data-theme="dark"] .teacher-card h3  { color: #ffffff !important; }
+[data-theme="dark"] .teacher-card .desc { color: #cbd5e1 !important; }
+
+/* Tombol Profil */
+.teacher-footer {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.btn-view-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    padding: 8px 15px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50px;
+}
+
+.btn-view-profile i { font-size: 0.8rem; transition: transform 0.3s ease; }
+.btn-view-profile:hover { background-color: var(--gold); color: white !important; box-shadow: 0 5px 15px rgba(197,165,114,0.3); }
+.btn-view-profile:hover i { transform: translateX(5px); }
+
+[data-theme="dark"] .teacher-footer       { border-top-color: rgba(255,255,255,0.1); }
+[data-theme="dark"] .btn-view-profile     { color: var(--gold); }
+[data-theme="dark"] .btn-view-profile:hover { color: var(--navy) !important; }
+
+/* Teacher Slider Container */
+.teacher-slider {
+    padding: 20px 15px 60px !important;
+    position: relative;
+    overflow: visible !important;
+}
+
+#pengajar { overflow: hidden; }
+
+.teacher-slider .swiper-slide { height: auto; display: flex; justify-content: center; }
+.teacher-slider .teacher-card { width: 100%; margin: 10px; height: 100%; }
+
+.teacher-slider .swiper-button-next,
+.teacher-slider .swiper-button-prev {
+    color: var(--gold);
+    width: 45px; height: 45px;
+    background: var(--white);
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    top: 45%;
+}
+
+.teacher-slider .swiper-button-next::after,
+.teacher-slider .swiper-button-prev::after { font-size: 18px !important; }
+
+.teacher-slider .swiper-pagination-bullet-active {
+    background: var(--gold) !important;
+    width: 25px;
+    border-radius: 5px;
+}
+
+/* ----------------------------------------------------------------
+   10. MODAL PENGAJAR
+   ---------------------------------------------------------------- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100000 !important;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(10,25,47,0.85);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    background: white;
+    margin: 5% auto;
+    padding: 40px;
+    width: 80%;
+    max-width: 700px;
+    border-radius: 25px;
+    position: relative;
+    border-left: 8px solid var(--gold);
+    animation: zoomIn 0.4s ease;
+    z-index: 100001 !important;
+}
+
+[data-theme="dark"] .modal-content { background: #112240; color: white; }
+
+.close-modal { position: absolute; right: 25px; top: 15px; font-size: 35px; cursor: pointer; color: var(--gold); }
+
+.modal-body { display: grid; grid-template-columns: 200px 1fr; gap: 30px; align-items: center; }
+
+.modal-img img { width: 100%; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+#modalName          { color: var(--navy); font-size: 1.8rem; margin-bottom: 5px; }
+[data-theme="dark"] #modalName { color: var(--gold); }
+
+.modal-info hr { margin: 15px 0; opacity: 0.1; }
+
+.modal-social a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #25d366;
+    color: white;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+
+/* ----------------------------------------------------------------
+   11. ALUMNI / TESTIMONI
+   ---------------------------------------------------------------- */
+.testi-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+[data-theme="dark"] .testi-card { background: #112240; }
+
+.testi-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(197,160,89,0.2); }
+
+.testi-content i { color: var(--gold); font-size: 2rem; margin-bottom: 20px; opacity: 0.6; display: block; }
+.testi-content p { font-style: italic; color: var(--text-light); line-height: 1.8; margin-bottom: 30px; }
+
+[data-theme="dark"] .testi-content p { color: #cbd5e1 !important; }
+
+.testi-user { display: flex; align-items: center; gap: 15px; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 20px; }
+.testi-user img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+
+.user-info h4   { color: var(--navy); font-size: 1.1rem; margin-bottom: 2px; }
+.user-info span { font-size: 0.8rem; color: var(--gold); font-weight: 600; }
+
+[data-theme="dark"] .user-info h4 { color: #ffffff !important; }
+
+/* Alumni Slider */
+.alumni-slider {
+    padding: 20px 0 80px !important;
+    position: relative;
+    overflow: visible !important;
+}
+
+#testimoni { overflow: hidden; }
+
+.alumni-slider .swiper-slide   { height: auto; display: flex; justify-content: center; }
+.alumni-slider .testi-card     { width: 100%; margin: 10px; height: 100%; }
+
+.alumni-slider .swiper-button-next,
+.alumni-slider .swiper-button-prev {
+    color: var(--gold) !important;
+    background: var(--white);
+    width: 45px; height: 45px;
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.alumni-slider .swiper-button-next::after,
+.alumni-slider .swiper-button-prev::after { font-size: 18px !important; font-weight: bold; }
+
+/* Slide non-aktif: redup dan sedikit mengecil */
+.alumni-slider .swiper-slide {
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    transform: scale(0.88);
+    opacity: 0.45;
+}
+
+/* Slide aktif (tengah): tampil penuh, sedikit membesar */
+.alumni-slider .swiper-slide-active {
+    transform: scale(1.04);
+    opacity: 1;
+}
+
+.alumni-slider .swiper-pagination-bullet-active { background: var(--gold) !important; }
+
+/* ----------------------------------------------------------------
+   12. RESPONSIVE — Tablet (≤992px)
+   ---------------------------------------------------------------- */
+@media (max-width: 992px) {
+    .hero h2 span { font-size: 3rem; }
+}
+
+#tentang {
+        min-height: 100vh;
+        padding: 10px 0 80px;
+        background:
+            linear-gradient(
+                to bottom,
+                rgba(10,25,47,1)   0%,
+                rgba(10,25,47,0.9) 30%,
+                rgba(10,25,47,0.6) 60%,
+                rgba(10,25,47,0.2) 100%
+            ),
+            url('../assets/asetpotrait.webp') no-repeat center center / cover;
+        background-attachment: fixed;
+    }
+
+/* ----------------------------------------------------------------
+   13. RESPONSIVE — Mobile (≤768px)
+   ---------------------------------------------------------------- */
+
+/* Section offset untuk navbar fixed */
+@media (max-width: 768px) {
+    section {
+        padding-top: 80px;
+        margin-top: -80px;
+    }
+
+    /* Hero tidak perlu offset karena min-height: 100vh */
+    .hero {
+        padding-top: 0;
+        margin-top: 0;
+        min-height: 100vh;
+        padding: 60px 0 0;
+        background:
+            linear-gradient(
+                to bottom,
+                rgba(10,25,47,1)   0%,
+                rgba(10,25,47,0.9) 30%,
+                rgba(10,25,47,0.6) 60%,
+                rgba(10,25,47,0.2) 100%
+            ),
+            url('../assets/asetpotrait.webp') no-repeat center center / cover;
+        background-attachment: fixed;
+        z-index: 0;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-image: url('https://www.transparenttextures.com/patterns/islamic-art.png');
+        opacity: 0.1;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .hero-container { position: relative; z-index: 2; }
+    .hero-content   { max-width: 100%; background: rgba(255,255,255,0.07); z-index: 2; }
+
+    .badge          { font-size: .6rem; }
+    .hero h1        { font-size: 1.1rem; }
+    .hero h2 span   { font-size: 2rem; }
+    .hero p         { font-size: .6rem; padding-left: 7px; }
+    .hero-btns      { gap: 10px; font-size: .6rem; }
+}
+
+/* About */
+@media (max-width: 768px) {
+    #tentang {
+        min-height: 100vh;
+        padding: 10px 0 80px;
+        background:
+            linear-gradient(
+                to bottom,
+                rgba(10,25,47,1)   0%,
+                rgba(10,25,47,0.9) 30%,
+                rgba(10,25,47,0.6) 60%,
+                rgba(10,25,47,0.2) 100%
+            ),
+            url('../assets/asetpotrait.webp') no-repeat center center / cover;
+        background-attachment: fixed;
+    }
+
+    .about-img img          { max-width: 100px; }
+    .about-text .section-title { font-size: 1.3rem; }
+    .about-text p           { font-size: .6rem; }
+    .section-grid           { grid-template-columns: 1fr; gap: 30px; }
+    .about-img              { padding: 10px; }
+}
+
+/* Program */
+@media (max-width: 768px) {
+    .section-header {
+        margin: 0 auto 10px auto !important;
+        padding: 40px 20px !important;
+    }
+
+    .section-header .section-title { font-size: 1.5rem !important; }
+
+    .section-header p {
+        max-width: 300px !important;
+        font-size: .6rem;
+    }
+
+    .grid-4 {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px;
+        width: 100%;
+        padding: 0 5px;
+    }
+
+    .program-card {
+        padding: 1.5rem .5rem;
+        width: 100% !important;
+        margin: 0 !important;
+        border-radius: 16px;
+    }
+
+    .program-card i   { font-size: 1.2rem; margin-bottom: 15px; }
+    .program-card h3  { font-size: .6rem; margin-bottom: 8px; line-height: 1.2; }
+    .program-card p   { font-size: 0.5rem; line-height: 1.4 !important; }
+}
+
+/* Fasilitas */
+@media (max-width: 768px) {
+    #fasilitas .filter-btns {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 15px !important;
+        margin: 20px auto !important;
+    }
+
+    #fasilitas .filter-btn {
+        padding: 10px 5px !important;
+        font-size: .5rem !important;
+        height: 40px !important;
+    }
+
+    .gallery-item {
+        height: 200px !important;
+        aspect-ratio: 1 / 1 !important;
+        border-radius: 8px !important;
+    }
+
+    .gallery-item img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+    .gallery-grid     { margin-bottom: 10px !important; }
+    .fasilitas-slider { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+    .overlay          { display: flex !important; }
+    .swiper-pagination { display: none !important; height: 0; margin: 0; padding: 0; }
+}
+
+/* Pengajar */
+@media (max-width: 768px) {
+    .section-header { margin-bottom: 20px !important; padding: 30px 20px !important; }
+
+    .teacher-slider {
+        padding: 0 0 40px !important;
+        overflow: visible !important;
+    }
+
+    .teacher-slider .swiper-wrapper  { display: flex !important; padding: 0 !important; }
+    .teacher-slider .swiper-slide    { opacity: 0.6; transform: scale(0.9); width: auto; }
+    .teacher-card                    { padding: 15px 1px !important; border-radius: 15px !important; }
+    .teacher-img-wrapper             { width: 80px !important; height: 80px !important; margin: 15px auto; }
+    .teacher-card h3                 { font-size: .7rem !important; }
+    .teacher-card .specialist        { font-size: .5rem !important; letter-spacing: 0; }
+    .teacher-card .desc              { font-size: .5rem; }
+    .btn-view-profile                { font-size: 0.5rem !important; padding: 5px 10px !important; }
+
+    .teacher-slider .swiper-button-next,
+    .teacher-slider .swiper-button-prev {
+        display: flex !important;
+        width: 35px !important; height: 35px !important;
+        top: 40% !important;
+        z-index: 10;
+    }
+
+    /* Slide non-aktif: redup dan sedikit mengecil */
+    .teacher-slider .swiper-slide {
+        transition: transform 0.4s ease, opacity 0.4s ease;
+        transform: scale(0.88);
+        opacity: 0.45;
+    }
+
+    /* Slide aktif (tengah): tampil penuh, sedikit membesar */
+    .teacher-slider .swiper-slide-active {
+        transform: scale(1.04);
+        opacity: 1;
+    }
+    
+    .teacher-slider .swiper-button-prev { left: 0 !important; }
+    .teacher-slider .swiper-button-next { right: 0 !important; }
+    .teacher-slider .swiper-button-next::after,
+    .teacher-slider .swiper-button-prev::after { font-size: 14px !important; }
+}
+
+/* Modal Pengajar */
+@media (max-width: 768px) {
+    .modal { z-index: 10000 !important; background-color: rgba(10,25,47,0.9); backdrop-filter: blur(5px); }
+
+    .modal-content {
+        width: 90% !important;
+        margin: 15% auto !important;
+        padding: 25px 20px !important;
+        border-radius: 20px !important;
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+
+    .modal-body { display: flex !important; flex-direction: column !important; gap: 20px !important; text-align: center; }
+    .modal-img  { width: 150px !important; margin: 0 auto !important; }
+    .modal-img img { border-radius: 15px !important; }
+    #modalName     { font-size: 1.4rem !important; margin-top: 10px; }
+    .modal-info p  { font-size: 0.85rem !important; line-height: 1.5 !important; }
+    .modal-social a { width: 100%; display: block; box-sizing: border-box; margin-top: 15px; font-size: 0.9rem; }
+    .close-modal   { right: 15px !important; top: 10px !important; font-size: 28px !important; }
+    .modal-body    { grid-template-columns: 1fr; text-align: center; }
+}
+
+/* Alumni / Testimoni */
+@media (max-width: 768px) {
+    .testi-card {
+        width: 85vw !important;
+        max-width: 320px !important;
+        margin: 0 auto !important;
+        padding: 25px;
+        border-radius: 20px;
+        height: 100%;
+    }
+
+    .testi-content i { font-size: 1rem; margin-bottom: 20px; }
+    .testi-content p { font-size: .5rem; line-height: 1.8; margin-bottom: 10px; }
+    .testi-user      { gap: 12px; padding-top: 16px; }
+    .testi-user img  { width: 30px; height: 30px; }
+    .user-info h4    { font-size: .7rem; }
+    .user-info span  { font-size: 0.6rem; line-height: 1.3 !important; margin-top: 4px; }
+
+    .alumni-slider {
+        padding: 20px 0 60px 0 !important;
+        left: -5vw;
+        width: 100vw !important;
+        overflow-x: hidden !important;
+    }
+
+    .alumni-slider .swiper-button-next,
+    .alumni-slider .swiper-button-prev {
+        display: flex !important;
+        width: 35px !important; height: 35px !important;
+        background: rgba(255,255,255,0.9) !important;
+        top: 50% !important;
+        transform: translateY(-50%);
+        z-index: 10;
+    }
+
+    .alumni-slider .swiper-button-prev { left: 5px !important; }
+    .alumni-slider .swiper-button-next { right: 5px !important; }
+    .alumni-slider .swiper-wrapper     { padding: 0 !important; margin: 0 !important; display: flex !important; }
+
+    /* Slide non-aktif: redup dan sedikit mengecil */
+    .alumni-slider .swiper-slide {
+        transition: transform 0.4s ease, opacity 0.4s ease;
+        transform: scale(0.88);
+        opacity: 0.45;
+    }
+
+    /* Slide aktif (tengah): tampil penuh, sedikit membesar */
+    .alumni-slider .swiper-slide-active {
+        transform: scale(1.04);
+        opacity: 1;
+    }
+
+    .alumni-slider .swiper-slide .testi-card {
+        transform: scale(0.9) !important;
+        opacity: 1;
+        border-bottom: 4px solid var(--gold);
+        margin: 0 !important;
+    }
+
+    .alumni-slider .swiper-slide-active         { transform: scale(1); opacity: 1 !important; }
+    .alumni-slider .swiper-slide:not(.swiper-slide-active) { transform: scale(0.9); opacity: 0.4 !important; }
+}
+
+/* Footer responsive (tambahan dari style.css — tidak ada di set.css) */
+@media (max-width: 768px) {
+    .footer-nav h4::after { left: 50%; transform: translateX(-50%); }
+}

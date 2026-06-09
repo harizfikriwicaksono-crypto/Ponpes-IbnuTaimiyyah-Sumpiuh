@@ -1,0 +1,92 @@
+.main-content { padding-top: 100px; padding-bottom: 140px; }
+
+/* Judul Box Navy */
+.section-header {
+    background: var(--navy); padding: 40px; border-radius: 20px;
+    text-align: center; margin: 0 auto 50px; max-width: 800px;
+    border-bottom: 5px solid var(--gold); box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.section-header h1 { color: white; font-size: 2.2rem; }
+.section-header h1 span { color: var(--gold); }
+.section-header p { color: rgba(255,255,255,0.8); margin-top: 10px; }
+
+/* Slider Styling */
+.slider-container {
+    position: relative; max-width: 1200px; margin: 0 auto; padding: 0 50px;
+}
+
+.job-wrapper {
+    display: flex; gap: 25px; overflow-x: auto;
+    scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    padding: 20px 0; scrollbar-width: none; /* Sembunyikan scrollbar Firefox */
+    cursor: grab;
+}
+
+.job-wrapper::-webkit-scrollbar { display: none; } /* Sembunyikan scrollbar Chrome/Safari */
+.job-wrapper.active { cursor: grabbing; }
+
+/* Job Card */
+.job-card {
+    min-width: 320px; background: var(--card-bg); padding: 30px;
+    border-radius: 15px; scroll-snap-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2); transition: var(--transition);
+    display: flex; flex-direction: column; justify-content: space-between;
+    border: 1px solid rgba(197, 160, 89, 0.1);
+}
+
+.job-card:hover { transform: translateY(-10px); border-color: var(--gold); }
+
+.job-card h3 { color: var(--gold); margin-bottom: 15px; font-size: 1.4rem; }
+
+.syarat-list { list-style: none; margin-bottom: 25px; flex-grow: 1; }
+.syarat-list li {
+    font-size: 0.9rem; color: var(--text-dark); margin-bottom: 8px;
+    display: flex; gap: 10px; align-items: flex-start;
+}
+.syarat-list li::before {
+    content: '\f058'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+    color: var(--gold);
+}
+
+.btn-daftar {
+    background: var(--navy); color: white; border: none; padding: 12px;
+    border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.3s;
+}
+
+[data-theme="dark"] .btn-daftar { background: var(--gold); color: var(--navy); }
+.btn-daftar:hover { opacity: 0.9; transform: scale(1.02); }
+
+/* Styling Tombol Navigasi */
+.nav-prev, .nav-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--gold);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 100;
+    font-size: 1.2rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.nav-prev:hover, .nav-next:hover {
+    background: var(--navy);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.nav-prev { left: -25px; } /* Sedikit keluar dari container agar rapi */
+.nav-next { right: -25px; }
+
+@media (max-width: 768px) {
+    .slider-container { padding: 0 10px; }
+    .nav-prev, .nav-next { display: none; } /* Sembunyikan panah di HP */
+    .job-card { min-width: 280px; }
+}

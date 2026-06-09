@@ -1,0 +1,130 @@
+.main-content { padding: 80px 20px 60px; }
+
+.section-header { background: var(--navy); padding: 40px; border-radius: 20px;
+    text-align: center; margin: 0 auto 50px; max-width: 800px;
+    border-bottom: 5px solid var(--gold); box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    transition: color 0.3s ease;
+}
+
+.section-header h1 { color: white; font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 10px; }
+.section-header h1 span { color: var(--gold); }
+.section-header p {
+    color: var(--subtitle-color); /* Deskripsi mengikuti variabel tema */
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    color: white;
+}
+[data-theme="dark"].section-header p { color: white; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* Card Filter */
+.filter-card {
+    background: var(--white); padding: 25px; border-radius: 15px;
+    box-shadow: var(--shadow); margin-bottom: 30px;
+    display: flex; align-items: center; gap: 20px;
+}
+
+.custom-select {
+    padding: 10px 15px; border-radius: 8px; border: 2px solid #e2e8f0;
+    font-weight: 600; color: var(--navy); cursor: pointer; flex-grow: 1;
+}
+tfoot .row-total {
+    background: var(--navy) !important;
+    color: var(--gold) !important;
+}
+[data-theme="dark"] tfoot .row-total {
+    background: var(--gold) !important;
+    color: var(--navy) !important;
+}
+/* Gaya untuk Baris Total di Bawah */
+.row-total {
+    background: var(--navy) !important;
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 1rem;
+}
+[data-theme="dark"] .row-total {
+    background: var(--gold) !important;
+    color: var(--navy) !important;
+}
+.row-total td {
+    border-top: 2px solid var(--gold);
+    padding: 15px;
+}
+
+/* Mempercantik Header Tabel */
+th {
+    background: #f1f5f9;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+/* Table Wrapper agar lebih rapi */
+.table-wrapper {
+    background: var(--table-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    margin-bottom: 40px;
+    border: 1px solid var(--table-border);
+    transition: all 0.3s ease;
+}
+
+.program-title {
+    background: var(--navy); color: var(--gold); padding: 15px 25px;
+    margin: 0; font-size: 1.2rem; border-bottom: 3px solid var(--gold);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--table-bg); /* Memastikan background solid satu warna */
+}
+tr { background: rgb(255, 255, 255) !important; }
+th { background: var(--header-bg);
+    color: var(--navy);
+    padding: 18px 15px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-align: left;
+    border-bottom: 2px solid var(--table-border);
+}
+[data-theme="dark"] th {
+    color: var(--gold); /* Header emas saat mode malam agar mewah */
+} 
+[data-theme="dark"] tr { background: var(--navy) !important;}
+td {
+    border-bottom: 1px solid var(--table-border);
+    padding: 18px 15px;
+    color: var(--table-text);
+    font-size: 0.95rem;
+}
+[data-theme="dark"] th {
+    background: #112240;
+    color: var(--gold);
+}
+tr:nth-child(even) { background: transparent; }
+tr:hover { background: var(--row-hover); transition: 0.3s; }
+
+.text-putra { color: var(--putra); font-weight: 700; }
+.text-putri { color: var(--putri); font-weight: 700; }
+.text-total { font-weight: 800; color: var(--navy); }
+
+/* Ibtidaiyyah Specific */
+.grid-ibti { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+@media (max-width: 768px) {
+    .grid-ibti { grid-template-columns: 1fr; }
+    .table-container { overflow-x: auto; }
+}
+
+/* Footer & Navbar Mock */
+.navbar-mock, .footer-mock { 
+    background: var(--navy); color: white; text-align: center; padding: 20px; 
+}
+.navbar-mock { position: fixed; top: 0; width: 100%; z-index: 1000; border-bottom: 4px solid var(--gold); }
